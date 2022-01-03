@@ -14,7 +14,7 @@
 ## Django
 
 
-- The application should be registered in [settings.py](app/core/settings.py)
+- The application should be registered in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L41-L49)
 
 ```python
 # core/settings.py
@@ -30,7 +30,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-- A functional view called home_view was is added to [views.py](app/payments/views.py)
+- A functional view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/payments/views.py#L16-L38)
 
 ```python
 # payments/views.py
@@ -41,7 +41,7 @@ def home_view(request):
     return render(request, 'home.html', {})
 ```
 
-- Create a file inside the payments app named [urls.py](app/payments/urls.py)
+- Create a file inside the payments app named [urls.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/payments/urls.py)
 
 ```python
 # payments/urls.py
@@ -55,7 +55,7 @@ urlpatterns = [
 ]
 ```
 
-- The project-level URLs [file](/app/core/urls.py) with the payments app should also be updated
+- The project-level URLs [file](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/urls.py#L20) with the payments app should also be updated
 
 ```python
 # core/urls.py
@@ -64,8 +64,8 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('', include('payments.urls')), # new
-    path('admin/', admin.site.urls),
+    path('', include('payments.urls')),
+    path('admin/', admin.site.urls)
 ]
 ```
 
