@@ -142,7 +142,7 @@ TEMPLATES = [
 (ecrypto)$ pip install coinbase-commerce==1.0.1
 ```
 
-- Input the API key that is generated via the Coinbase Commerce account in a local file named ``config.py``
+- **The API key that is generated via the Coinbase Commerce account should be added to a local file named ``config.py``**
 
 ![Generate API key](https://github.com/endk17/cryptoexchange/blob/main/img/coinbase_1.png)
 
