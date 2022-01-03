@@ -3,11 +3,12 @@
 
 **Table of Contents**
 
-[Django](https://github.com/endk17/cryptoexchange/wiki#django)
+[Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
-[Home Page](https://github.com/endk17/cryptoexchange/wiki#home-page)
+[Home Page](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#home-page)
 
-[Coinbase](https://github.com/endk17/cryptoexchange/wiki#Coinbase)
+[Coinbase](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#coinbase)
+
 
 
 
