@@ -4,11 +4,12 @@
 **Table of Contents**
 
 [Django](https://github.com/endk17/cryptoexchange/wiki#django)
+[Home Page](https://github.com/endk17/cryptoexchange/wiki#home page)
 
 
 
 ## Django
 
-## Web Page
+## Home Page
 
 ## Coinbase
