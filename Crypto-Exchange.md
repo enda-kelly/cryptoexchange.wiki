@@ -1,1 +1,1 @@
-Welcome to the cryptoexchange wiki!
+Welcome to the CryptoExchange wiki!
