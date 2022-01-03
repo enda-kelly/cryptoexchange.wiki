@@ -73,4 +73,58 @@ urlpatterns = [
 
 ## Home Page
 
-## Coinbase
+
+- A web front should be created. This can be achieved by a HTML homepage in the [templates folder](https://github.com/endk17/cryptoexchange/tree/main/app/templates)
+
+```shell
+(ecrypto)$ mkdir templates
+(ecrypto)$ touch templates/home.html
+```
+
+Below is the example HTML that is used to achieve the web front end [homepage](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/templates/home.html):
+
+```html
+<!-- templates/home.html -->
+
+{% load static %}
+<html lang="en">
+  <head>
+    <title>Django + Coinbase Pay</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="card w-25">
+        <div class="card-body">
+          <h3 class="card-title">{{ charge.name }}</h3>
+          <img src="static/img/whiskey_1.jpeg" alt="the finest" width="250" height="200">
+          <p class="card-text">
+            <span>{{ charge.description }}</span>
+            <br>
+            <span>€{{ charge.pricing.local.amount }} {{ charge.pricing.local.currency }}</span>
+          </p>
+          <div>
+            <a class="btn btn-primary w-100" href="{{ charge.hosted_url }}">Purchase<a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+```
+
+- At this point Django will not know about this newly created templates folder. As such, this needs to be updated via the [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L66)
+
+```python
+# core/settings.py
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': ['templates'],
+        ......
+```
+
+
+## Coinbase Integration
