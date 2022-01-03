@@ -157,7 +157,37 @@ COINBASE_COMMERCE_API_KEY = config.COINBASE_COMMERCE_API_KEY
 ### Coinbase Charges
 ``home_view`` is updated in [views.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/payments/views.py#L16-L38)
 
-- We first initialised the client by passing COINBASE_COMMERCE_API_KEY to it.
-- Then, we created a JSON object which represents our product (we provided the name, description, etc.). We also passed redirect_url and cancel_url to the charge.
+```python
+# payments/views.py
+
+from coinbase_commerce.client import Client
+from django.shortcuts import render
+
+from core import settings
+
+
+def home_view(request):
+    client = Client(api_key=settings.COINBASE_COMMERCE_API_KEY)
+    domain_url = 'http://localhost:8000/'
+    product = {
+        'name': 'Whiskey',
+        'description': 'Sweet sweet nectar',
+        'local_price': {
+            'amount': '5.00',
+            'currency': 'EUR'
+        },
+        'pricing_type': 'fixed_price',
+        'redirect_url': domain_url + 'success/',
+        'cancel_url': domain_url + 'cancel/'
+    }
+    charge = client.charge.create(**product)
+
+    return render(request, 'home.html', {
+        'charge': charge,
+    })
+```
+
+- We first initialised the client by passing ``COINBASE_COMMERCE_API_KEY`` to it.
+- Then, we created a JSON object which represents our product (we provided the ``name``, ``description``, etc.). Including ``redirect_url`` and ``cancel_url`` to the charge.
 - We then unpacked the JSON object and used the client to create a charge.
 - Finally, we passed it to the home template as context.
