@@ -5,7 +5,7 @@
 
 [Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
-[Home Page](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#home-page)
+[Web Pages](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#web-pages)
 
 [Coinbase](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#coinbase)
 
@@ -72,8 +72,9 @@ urlpatterns = [
 
 
 
-## Home Page
+## Web Pages
 
+### Home
 
 - A web front should be created. This can be achieved by a HTML homepage in the [templates folder](https://github.com/endk17/cryptoexchange/tree/main/app/templates)
 
@@ -126,6 +127,10 @@ TEMPLATES = [
         'DIRS': ['templates'],
         ......
 ```
+
+### Success
+
+### Cancel
 
 
 ## Coinbase Integration
