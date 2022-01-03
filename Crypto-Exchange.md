@@ -31,7 +31,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-- A functional view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/payments/views.py#L16-L38)
+- A functional view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/1f43d41bf270b8d0c38901bdeec4560303ede640/payments/views.py#L5-L6)
 
 ```python
 # payments/views.py
@@ -134,6 +134,8 @@ TEMPLATES = [
 
 
 ## Coinbase Integration
+
+## API Key
 - Coinbase should be added via pip
 
 ```shell
@@ -141,4 +143,21 @@ TEMPLATES = [
 ```
 
 - Input the API key that is generated via the Coinbase Commerce account in a local file named ``config.py``
+
 ![Generate API key](https://github.com/endk17/cryptoexchange/blob/main/img/coinbase_1.png)
+
+This is then referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L14-L16)
+
+```python
+from core import config
+
+COINBASE_COMMERCE_API_KEY = config.COINBASE_COMMERCE_API_KEY
+```
+
+### Coinbase Charges
+``home_view`` is updated in [views.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/payments/views.py#L16-L38)
+
+- We first initialised the client by passing COINBASE_COMMERCE_API_KEY to it.
+- Then, we created a JSON object which represents our product (we provided the name, description, etc.). We also passed redirect_url and cancel_url to the charge.
+- We then unpacked the JSON object and used the client to create a charge.
+- Finally, we passed it to the home template as context.
