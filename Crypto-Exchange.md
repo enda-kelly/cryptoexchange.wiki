@@ -208,7 +208,7 @@ Below is the code snippet used in the cancel page:
   </body>
 </html>
 ```
-- Noting that custom static files are used in both ``success`` and ``cancel`` example web store. As such, serving these file was done using Django specific logic via ``{% load static %}``. This is referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/main/app/core/settings.py#L137-L138)
+- Noting that custom static files are used in both ``success`` and ``cancel`` web pages. As such, serving these file was done using Django specific logic via ``{% load static %}``. This is referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/main/app/core/settings.py#L137-L138)
 - For further details on managing static files in Django please review: [Django: Static How to documentation](https://docs.djangoproject.com/en/3.2/howto/static-files/)
 
 ## Coinbase Integration
