@@ -146,7 +146,15 @@ TEMPLATES = [
 
 ![Generate API key](https://github.com/endk17/cryptoexchange/blob/main/img/coinbase_1.png)
 
-This is then referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L14-L16)
+```shell
+touch /app/core/config.py
+```
+
+```python
+COINBASE_COMMERCE_API_KEY = 'eeb11339-****-****-****-************'
+```
+
+- This key 🔐 is then referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L14-L16)
 
 ```python
 from core import config
