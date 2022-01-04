@@ -128,7 +128,61 @@ TEMPLATES = [
         ......
 ```
 
+### Redirections
+
+- For more completeness, two additional pages were created to support web page redirects. This will be to support ``redirect_url`` and ``cancel_url`` which can be noted in the [views.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/views.py#L40-L45)
+
+```python
+# payments/views.py
+
+def success_view(request):
+    return render(request, 'success.html', {})
+
+
+def cancel_view(request):
+    return render(request, 'cancel.html', {})
+```
+
+- These new view have to be registered inside [urls.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/urls.py#L7-L8)
+
+```python
+# payments/urls.py
+
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path('', views.home_view, name='payments-home'),
+    path('success/', views.success_view, name='payments-success'), # new
+    path('cancel/', views.cancel_view, name='payments-cancel'), # new
+]
+```
+
 ### Success
+
+Below is the code snippet used for the success page:
+
+```html
+{% load static %}
+<html lang="en">
+  <head>
+    <title>Purchase</title>
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="box"> 
+      <div class="success alert">
+        <div class="alert-body">
+          <p>Your payment has been successful</p>
+          <a href="/">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+```
 
 ### Cancel
 
