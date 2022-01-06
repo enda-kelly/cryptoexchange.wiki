@@ -5,7 +5,7 @@
 
 [Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
-[Web Pages (incl. static files](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#web-pages)
+[Web Pages (incl. static files)](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#web-pages)
 
 [Coinbase](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#coinbase)
 
