@@ -5,7 +5,7 @@
 
 [Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
-[Web Pages](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#web-pages)
+[Web Pages (incl. static files](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#web-pages)
 
 [Coinbase](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#coinbase)
 
@@ -216,6 +216,30 @@ Below is the code snippet used in the cancel page:
 ```
 - Noting that custom static files are used in both ``success`` and ``cancel`` web pages. As such, serving these file was done using Django specific logic via ``{% load static %}``. This is referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/main/app/core/settings.py#L137-L138)
 - For further details on managing static files in Django please review: [Django: Static How to documentation](https://docs.djangoproject.com/en/3.2/howto/static-files/)
+
+
+### Static Files
+- The python package [WhiteNoise](https://pypi.org/project/whitenoise/) was used to manage static assets and files (images and custom css)
+
+Please note the code section below, detailing where this is initialised: 
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+```
+
+- And again in [settings.py](https://github.com/endk17/cryptoexchange/blob/main/app/core/settings.py#L131-L133)
+
+```python
+STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
+```
 
 ## Coinbase Integration
 
