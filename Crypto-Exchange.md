@@ -9,6 +9,8 @@
 
 [Coinbase](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#coinbase)
 
+[Heroku](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#heroku)
+
 
 
 
@@ -153,9 +155,11 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.home_view, name='payments-home'),
-    path('success/', views.success_view, name='payments-success'), # new
-    path('cancel/', views.cancel_view, name='payments-cancel'), # new
+    path("", views.home_view, name="payments-home"),
+    path("success/", views.success_view, name="payments-success"),
+    path("cancel/", views.cancel_view, name="payments-cancel"),
+    path("webhook/", views.coinbase_webhook),
+    path('ping/', views.ping, name="ping"),
 ]
 ```
 
@@ -167,9 +171,10 @@ Below is the code snippet used for the success page:
 {% load static %}
 <html lang="en">
   <head>
-    <title>Purchase</title>
+    <title>E-Crypto: Purchase</title>
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/base.css' %}" crossorigin="anonymous">
+    <!-- <link rel="stylesheet" type="text/html" href="{% static 'css/base.css' %}" crossorigin="anonymous"> -->
+    <link rel="stylesheet" type="text/css" href='../static/css/base.css'>
   </head>
   <body>
     <div class="box"> 
@@ -192,9 +197,10 @@ Below is the code snippet used in the cancel page:
 {% load static %}
 <html lang="en">
   <head>
-    <title>Cancel</title>
+    <title>E-Crypto: Cancel</title>
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/base.css' %}" crossorigin="anonymous">
+    <!-- <link rel="stylesheet" type="text/html" href="{% static 'css/base.css' %}" crossorigin="anonymous"> -->
+    <link rel="stylesheet" type="text/css" href='../static/css/base.css'>
   </head>
   <body>
     <div class="box"> 
@@ -224,20 +230,26 @@ Below is the code snippet used in the cancel page:
 
 ![Generate API key](https://github.com/endk17/cryptoexchange/blob/main/img/coinbase_1.png)
 
+For local development, when using Docker compose, an env file was created in the project root
+
 ```shell
-touch /app/core/config.py
+touch /app/env.dev
 ```
 
+Below is an example of the ``env.dev`` file and it contents.
 ```python
+SECRET_KEY='foo'
+DEBUG=False
 COINBASE_COMMERCE_API_KEY = 'eeb11339-****-****-****-************'
 ```
+***Note, this is a minimum requirement for the app to function correctly***
 
 - This key 🔐 is then referenced in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L14-L16)
 
 ```python
 from core import config
 
-COINBASE_COMMERCE_API_KEY = config.COINBASE_COMMERCE_API_KEY
+COINBASE_COMMERCE_API_KEY = os.environ.get('COINBASE_API_KEY')
 ```
 
 ### Coinbase Charges
@@ -253,27 +265,69 @@ from core import settings
 
 
 def home_view(request):
+    logger = logging.getLogger(__name__)
+
     client = Client(api_key=settings.COINBASE_COMMERCE_API_KEY)
-    domain_url = 'http://localhost:8000/'
+    domain_url = "http://localhost:8000/"
+
+    hostname = request.get_host().split(":", 1)[0]
+    if hostname in ("testserver", "localhost", "127.0.0.1"):
+        domain_url = "http://localhost:8000/"
+    else:
+        domain_url = f"https://{hostname}/"
+
     product = {
-        'name': 'Whiskey',
-        'description': 'Sweet sweet nectar',
-        'local_price': {
-            'amount': '5.00',
-            'currency': 'EUR'
+        "name": "₿ig (Ξ)'s Whiskey",
+        "description": "Sweet sweet nectar",
+        "local_price": {"amount": "5.00", "currency": "EUR"},
+        "pricing_type": "fixed_price",
+        "redirect_url": domain_url + "success/",
+        "cancel_url": domain_url + "cancel/",
+        "metadata": {
+            "customer_id": request.user.id if request.user.is_authenticated else None,
+            "customer_username": request.user.username
+            if request.user.is_authenticated
+            else None,
         },
-        'pricing_type': 'fixed_price',
-        'redirect_url': domain_url + 'success/',
-        'cancel_url': domain_url + 'cancel/'
     }
     charge = client.charge.create(**product)
 
-    return render(request, 'home.html', {
-        'charge': charge,
-    })
+    return render(request, "home.html", {"charge": charge,})
 ```
 
-- We first initialised the client by passing ``COINBASE_COMMERCE_API_KEY`` to it.
-- Then, we created a JSON object which represents our product (we provided the ``name``, ``description``, etc.). Including ``redirect_url`` and ``cancel_url`` to the charge.
-- We then unpacked the JSON object and used the client to create a charge.
-- Finally, we passed it to the home template as context.
+- The client is first initialised by passing ``COINBASE_COMMERCE_API_KEY`` to it.
+- A JSON object is created which represents the product (we provided the ``name``, ``description``, etc.). Including ``redirect_url`` and ``cancel_url`` to the charge.
+- The JSON object is unpacked and then used the client to create a charge.
+- Finally, it is passed to the home template as context.
+
+
+## Heroku
+
+This application was published to Heroku for proof of concept purposes. As such, if someone wants to make a fork of this repository for their own purposes. Please note the below Heroku & Docker commands that might be of assistance for deployment:
+
+
+### Heroku: Set up
+
+- Create an app (i.e. dyno)
+
+```shell
+$ heroku create
+Creating app... done, ⬢ fierce-aholl-45578
+https://fierce-aholl-45578.herokuapp.com/ | https://git.heroku.com/fierce-aholl-45578.git
+``` 
+
+- Add environmental variable(s)
+```shell
+$ heroku config:set SECRET_KEY=SOME_SECRET_VALUE -a fierce-aholl-45578
+```
+
+
+### Heroku: Deployment
+
+- Deployment can be done directly from a local development environment. Below examples of how to achieve this:
+
+```shell
+docker build -t registry.heroku.com/fierce-aholl-45578/web .
+docker push registry.heroku.com/fierce-aholl-45578/web
+heroku container:release -a fierce-aholl-45578 web
+```
