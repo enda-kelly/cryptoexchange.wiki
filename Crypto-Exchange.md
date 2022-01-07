@@ -1,7 +1,7 @@
 # Welcome to the **CryptoExchange** wiki!
 
 
-**Table of Contents 📕 **
+📕 **Table of Contents **
 
 [Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
