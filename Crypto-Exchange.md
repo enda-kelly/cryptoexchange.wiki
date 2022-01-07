@@ -74,7 +74,7 @@ urlpatterns = [
 
 
 
-📄 ## Web Pages
+## Web Pages 📄 
 
 ### Home
 
