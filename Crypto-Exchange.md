@@ -33,7 +33,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-- A functional view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/1f43d41bf270b8d0c38901bdeec4560303ede640/payments/views.py#L5-L6)
+- A function view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/1f43d41bf270b8d0c38901bdeec4560303ede640/payments/views.py#L5-L6)
 
 ```python
 # payments/views.py
@@ -132,7 +132,7 @@ TEMPLATES = [
 
 ### Redirections
 
-- For more completeness, two additional pages were created to support web page redirects. This will be to support ``redirect_url`` and ``cancel_url`` which can be noted in the [views.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/views.py#L40-L45)
+- For more completeness, two additional pages were created to support web page redirects. This is to support ``redirect_url`` and ``cancel_url`` which can be noted in the [views.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/views.py#L40-L45)
 
 ```python
 # payments/views.py
@@ -145,7 +145,7 @@ def cancel_view(request):
     return render(request, 'cancel.html', {})
 ```
 
-- These new view have to be registered inside [urls.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/urls.py#L7-L8)
+- Each view has to be registered inside [urls.py](https://github.com/endk17/cryptoexchange/blob/main/app/payments/urls.py#L7-L8)
 
 ```python
 # payments/urls.py
