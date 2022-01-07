@@ -350,7 +350,9 @@ $ heroku config:set SECRET_KEY=SOME_SECRET_VALUE -a fierce-aholl-45578
 - Deployment can be done directly from a local development environment. Below examples of how to achieve this:
 
 ```shell
-docker build -t registry.heroku.com/fierce-aholl-45578/web .
-docker push registry.heroku.com/fierce-aholl-45578/web
-heroku container:release -a fierce-aholl-45578 web
+$ docker build -t registry.heroku.com/fierce-aholl-45578/web .
+
+$ docker push registry.heroku.com/fierce-aholl-45578/web
+
+$ heroku container:release -a fierce-aholl-45578 web
 ```
