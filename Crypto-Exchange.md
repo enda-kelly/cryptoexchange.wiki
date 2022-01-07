@@ -1,7 +1,7 @@
 # Welcome to the **CryptoExchange** wiki!
 
 
-**Table of Contents**
+**Table of Contents 📕 **
 
 [Django](https://github.com/endk17/cryptoexchange/wiki/Crypto-Exchange#django)
 
@@ -17,7 +17,7 @@
 ## Django
 
 
-- The application should be registered in [settings.py](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L41-L49)
+- The application should be registered in [settings.p](https://github.com/endk17/cryptoexchange/blob/471a273cc41578ade108e7bb7500056171fb70ed/app/core/settings.py#L41-L49) ⚙️ 
 
 ```python
 # core/settings.py
@@ -33,7 +33,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-- A function view called ``home_view`` was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/1f43d41bf270b8d0c38901bdeec4560303ede640/payments/views.py#L5-L6)
+- A function view called ``home_view`` 🏠 was is added to [views.py](https://github.com/endk17/cryptoexchange/blob/1f43d41bf270b8d0c38901bdeec4560303ede640/payments/views.py#L5-L6)
 
 ```python
 # payments/views.py
@@ -74,7 +74,7 @@ urlpatterns = [
 
 
 
-## Web Pages
+## Web Pages 📄 
 
 ### Home
 
@@ -163,7 +163,7 @@ urlpatterns = [
 ]
 ```
 
-### Success
+### Success ✅ 
 
 Below is the code snippet used for the success page:
 
@@ -189,7 +189,7 @@ Below is the code snippet used for the success page:
 </html>
 ```
 
-### Cancel
+### Cancel ⛔️ 
 
 Below is the code snippet used in the cancel page:
 
@@ -243,7 +243,7 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 
 ## Coinbase Integration
 
-## API Key
+## API Key 🔐 
 - Coinbase should be added via pip
 
 ```shell
@@ -286,7 +286,6 @@ from coinbase_commerce.client import Client
 from django.shortcuts import render
 
 from core import settings
-
 
 def home_view(request):
     logger = logging.getLogger(__name__)
