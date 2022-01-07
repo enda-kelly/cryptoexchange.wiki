@@ -1,4 +1,4 @@
-# Welcome to the **CryptoExchange** wiki!
+# Welcome to the **CryptoExchange** wiki! ₿
 
 
 📕 **Table of Contents**
@@ -74,7 +74,7 @@ urlpatterns = [
 
 
 
-## Web Pages 📄 
+📄 ## Web Pages
 
 ### Home
 
